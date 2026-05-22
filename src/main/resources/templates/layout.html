@@ -31,6 +31,9 @@
             <li th:classappend="${activeTab == 'medications'} ? 'active' : ''">
                 <a href="/medications"><span class="nav-icon">💊</span> Препараты</a>
             </li>
+            <li th:classappend="${activeTab == 'history'} ? 'active' : ''">
+                <a href="/history"><span class="nav-icon">📋</span> История</a>
+            </li>
             <li th:classappend="${activeTab == 'settings'} ? 'active' : ''">
                 <a href="/settings"><span class="nav-icon">⚙️</span> Настройки</a>
             </li>

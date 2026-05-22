@@ -27,6 +27,32 @@
             <div class="stat-number" th:text="${plannedCount}">0</div>
             <div class="stat-label">Запланировано</div>
         </div>
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-number" th:text="${stats.percentage} + '%'">0</div>
+            <div class="stat-label">Выполнено</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📊 Статистика приёма</h2>
+        <div style="display:flex;gap:24px;flex-wrap:wrap">
+            <div style="flex:1;min-width:120px">
+                <div style="font-size:13px;color:var(--text-muted);margin-bottom:4px">Принято</div>
+                <div style="font-size:24px;font-weight:700;color:var(--success)" th:text="${stats.taken}">0</div>
+            </div>
+            <div style="flex:1;min-width:120px">
+                <div style="font-size:13px;color:var(--text-muted);margin-bottom:4px">Пропущено</div>
+                <div style="font-size:24px;font-weight:700;color:var(--danger)" th:text="${stats.missed}">0</div>
+            </div>
+            <div style="flex:1;min-width:120px">
+                <div style="font-size:13px;color:var(--text-muted);margin-bottom:4px">Всего записей</div>
+                <div style="font-size:24px;font-weight:700;color:var(--text-heading)" th:text="${stats.total}">0</div>
+            </div>
+        </div>
+        <div style="margin-top:12px;height:20px;background:var(--bg-input);border-radius:10px;overflow:hidden">
+            <div th:style="'width:' + ${stats.percentage} + '%;height:100%;background:linear-gradient(90deg,var(--primary),var(--success));border-radius:10px;transition:width 0.5s'"></div>
+        </div>
     </div>
 
     <div class="section">

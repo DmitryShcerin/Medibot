@@ -19,6 +19,7 @@ public class ReminderService {
 
     private final CourseService courseService;
     private final NotificationService notificationService;
+    private final IntakeService intakeService;
 
     public void sendGroupedReminders(User user, TimeOfDay timeOfDay) {
         Long userId = user.getId();
@@ -41,6 +42,7 @@ public class ReminderService {
 
             for (Course course : lastDayCourses) {
                 courseService.markPendingRepeat(course);
+                intakeService.createIntakeRecord(course, user, today, timeOfDay);
 
                 String text = String.format(
                         "\u2757 Сегодня последний день приёма препарата %s. Примите %d таб.",
@@ -59,6 +61,8 @@ public class ReminderService {
     }
 
     private void sendGroupedMessage(Long userId, TimeOfDay timeOfDay, List<Course> courses) {
+        User user = courses.get(0).getUser();
+        LocalDate today = LocalDate.now();
         String timeLabel = getTimeLabel(timeOfDay);
         StringBuilder sb = new StringBuilder();
         sb.append(timeLabel).append(" — пора принять:\n");
@@ -66,6 +70,7 @@ public class ReminderService {
         for (int i = 0; i < courses.size(); i++) {
             Course course = courses.get(i);
             Medication med = course.getMedication();
+            intakeService.createIntakeRecord(course, user, today, timeOfDay);
             String mealLabel = getMealLabel(med.getMealRelation());
             sb.append("- ").append(med.getName())
               .append(" (").append(med.getTabletsCount()).append(" таб., ")

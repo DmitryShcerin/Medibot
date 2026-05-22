@@ -3,6 +3,7 @@ package com.example.medibot.controller;
 import com.example.medibot.entity.Course;
 import com.example.medibot.entity.User;
 import com.example.medibot.service.CourseService;
+import com.example.medibot.service.IntakeService;
 import com.example.medibot.service.MedicationService;
 import com.example.medibot.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +21,7 @@ public class DashboardController {
     private final UserService userService;
     private final CourseService courseService;
     private final MedicationService medicationService;
+    private final IntakeService intakeService;
 
     @GetMapping("/")
     public String dashboard(@AuthenticationPrincipal UserDetails userDetails, Model model) {
@@ -28,11 +30,13 @@ public class DashboardController {
         List<Course> todayCourses = courseService.getActiveCoursesForToday(user.getId());
         int completedCount = courseService.getCompletedCourses(user.getId()).size();
         int plannedCount = courseService.getPlannedCourses(user.getId()).size();
+        var stats = intakeService.getStatistics(user.getId());
 
         model.addAttribute("activeCourses", activeCourses);
         model.addAttribute("todayCourses", todayCourses);
         model.addAttribute("completedCount", completedCount);
         model.addAttribute("plannedCount", plannedCount);
+        model.addAttribute("stats", stats);
         model.addAttribute("activeTab", "dashboard");
         return "index";
     }
