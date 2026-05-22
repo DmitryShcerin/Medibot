@@ -1,0 +1,48 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<th:block layout:fragment="content">
+    <div class="page-header">
+        <h1>➕ Добавить препарат</h1>
+    </div>
+
+    <form th:action="@{/medications/add}" method="post" class="med-form">
+        <div class="form-group">
+            <label for="name">💊 Название препарата</label>
+            <input type="text" id="name" name="name" placeholder="Например: Амоксициллин" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tabletsCount">🔢 Количество таблеток (1–10)</label>
+            <input type="number" id="tabletsCount" name="tabletsCount" min="1" max="10" required>
+        </div>
+
+        <div class="form-group">
+            <label>🍽️ Приём относительно еды</label>
+            <select name="mealRelation" required>
+                <option th:each="mr : ${mealRelations}" th:value="${mr.name()}" th:text="${mr.label}"></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>🕐 Время приёма</label>
+            <div class="checkbox-group">
+                <label th:each="tod : ${timesOfDay}" class="checkbox-label">
+                    <input type="checkbox" name="timesOfDay" th:value="${tod.name()}">
+                    <span th:text="${tod.label}">Утро</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="durationDays">📅 Длительность курса (дней)</label>
+            <input type="number" id="durationDays" name="durationDays" min="1" placeholder="Например: 7" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+            <a href="/medications" class="btn btn-secondary">✖️ Отмена</a>
+        </div>
+    </form>
+</th:block>
+</html>

@@ -1,0 +1,104 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<th:block layout:fragment="content">
+    <div class="page-header">
+        <h1>💊 Препараты</h1>
+        <a href="/medications/add" class="btn btn-primary">➕ Добавить</a>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('active')">🟢 Текущие</button>
+        <button class="tab" onclick="switchTab('planned')">📋 Запланированные</button>
+        <button class="tab" onclick="switchTab('completed')">✅ Завершённые</button>
+    </div>
+
+    <div id="tab-active" class="tab-content">
+        <ul th:if="${!#lists.isEmpty(activeCourses)}" class="course-list">
+            <li th:each="course : ${activeCourses}" class="course-item">
+                <div class="course-info">
+                    <strong th:text="${course.medication.name}">Название</strong>
+                    <div class="course-meta">
+                        <span>💊 <span th:text="${course.medication.tabletsCount} + ' таб.'"></span></span>
+                        <span>🍽️ <span th:text="${course.medication.mealRelation.label}"></span></span>
+                        <span>🕐 <span th:text="${course.medication.timesOfDayLabels}"></span></span>
+                    </div>
+                    <span class="course-dates" th:text="${#temporals.format(course.dateStart, 'dd.MM')} + ' — ' + ${#temporals.format(course.dateEnd, 'dd.MM')}">
+                    </span>
+                </div>
+                <div class="course-actions">
+                    <a th:href="@{/medications/{id}/edit(id=${course.medication.id})}" class="btn btn-sm btn-outline">✏️</a>
+                    <form th:action="@{/medications/{id}/complete(id=${course.id})}" method="post" style="display:inline"
+                          onsubmit="return confirmDays(this)">
+                        <button type="submit" class="btn btn-sm btn-success">✅</button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+        <div th:if="${#lists.isEmpty(activeCourses)}" class="empty-state">
+            <span class="empty-icon">💊</span>
+            Нет активных курсов
+        </div>
+    </div>
+
+    <div id="tab-planned" class="tab-content" style="display:none">
+        <ul th:if="${!#lists.isEmpty(plannedCourses)}" class="course-list">
+            <li th:each="course : ${plannedCourses}" class="course-item">
+                <div class="course-info">
+                    <strong th:text="${course.medication.name}">Название</strong>
+                    <div class="course-meta">
+                        <span>📅 Начало: <span th:text="${course.nextCourseStartDate}">дата</span></span>
+                    </div>
+                </div>
+                <div class="course-actions">
+                    <form th:action="@{/medications/{id}/cancel-planned(id=${course.id})}" method="post" style="display:inline">
+                        <button type="submit" class="btn btn-sm btn-danger">🗑️ Отменить</button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+        <div th:if="${#lists.isEmpty(plannedCourses)}" class="empty-state">
+            <span class="empty-icon">📋</span>
+            Нет запланированных повторений
+        </div>
+    </div>
+
+    <div id="tab-completed" class="tab-content" style="display:none">
+        <ul th:if="${!#lists.isEmpty(completedCourses)}" class="course-list">
+            <li th:each="course : ${completedCourses}" class="course-item">
+                <div class="course-info">
+                    <strong th:text="${course.medication.name}">Название</strong>
+                    <span class="course-dates" th:text="${#temporals.format(course.dateStart, 'dd.MM')} + ' — ' + ${#temporals.format(course.dateEnd, 'dd.MM')}">
+                    </span>
+                </div>
+            </li>
+        </ul>
+        <div th:if="${#lists.isEmpty(completedCourses)}" class="empty-state">
+            <span class="empty-icon">✅</span>
+            Нет завершённых курсов
+        </div>
+    </div>
+
+    <script>
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+        document.getElementById('tab-' + tab).style.display = 'block';
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelector('.tab[onclick="switchTab(\'' + tab + '\')"]').classList.add('active');
+    }
+
+    function confirmDays(form) {
+        var days = prompt('Через сколько дней повторить курс? (0 — не повторять)', '0');
+        if (days === null) return false;
+        days = parseInt(days, 10);
+        if (isNaN(days) || days < 0) days = 0;
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'repeatAfterDays';
+        input.value = days;
+        form.appendChild(input);
+        return true;
+    }
+    </script>
+</th:block>
+</html>

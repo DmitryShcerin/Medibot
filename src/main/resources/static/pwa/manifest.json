@@ -1,0 +1,9 @@
+{
+  "name": "MediBot",
+  "short_name": "MediBot",
+  "description": "Учёт приёма лекарств",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f2f5",
+  "theme_color": "#667eea"
+}

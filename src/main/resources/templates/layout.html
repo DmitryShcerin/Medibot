@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <link rel="manifest" href="/pwa/manifest.json">
+    <link rel="apple-touch-icon" href="/pwa/icon-192.png">
+    <title>MediBot</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/notifications.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/pwa/service-worker.js');
+        }
+    </script>
+    <th:block layout:fragment="head"></th:block>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">💊</div>
+            <h2>MediBot</h2>
+        </div>
+        <ul class="nav-list">
+            <li th:classappend="${activeTab == 'dashboard'} ? 'active' : ''">
+                <a href="/"><span class="nav-icon">🏠</span> Главная</a>
+            </li>
+            <li th:classappend="${activeTab == 'medications'} ? 'active' : ''">
+                <a href="/medications"><span class="nav-icon">💊</span> Препараты</a>
+            </li>
+            <li th:classappend="${activeTab == 'settings'} ? 'active' : ''">
+                <a href="/settings"><span class="nav-icon">⚙️</span> Настройки</a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <button id="themeToggle" class="btn-theme" onclick="toggleTheme()">🌙 Тёмная тема</button>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn-logout">🚪 Выйти</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <main class="content">
+            <div th:if="${success}" class="alert alert-success">✅ <span th:text="${success}"></span></div>
+            <div th:if="${error}" class="alert alert-error">⚠️ <span th:text="${error}"></span></div>
+            <div id="notification-popup" class="notification-popup" style="display:none"></div>
+            <th:block layout:fragment="content">Content</th:block>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.alert').forEach(function(a) {
+                setTimeout(function() { a.style.display = 'none'; }, 5000);
+            });
+            applyTheme();
+        });
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            var isDark = document.body.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            document.getElementById('themeToggle').textContent = isDark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+        }
+
+        function applyTheme() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark');
+                document.getElementById('themeToggle').textContent = '☀️ Светлая тема';
+            }
+        }
+    </script>
+</body>
+</html>

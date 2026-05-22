@@ -1,0 +1,49 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<th:block layout:fragment="content">
+    <div class="page-header">
+        <h1>✏️ Редактировать препарат</h1>
+    </div>
+
+    <form th:action="@{/medications/{id}/edit(id=${medication.id})}" method="post" class="med-form">
+        <div class="form-group">
+            <label for="name">💊 Название препарата</label>
+            <input type="text" id="name" name="name" th:value="${medication.name}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tabletsCount">🔢 Количество таблеток (1–10)</label>
+            <input type="number" id="tabletsCount" name="tabletsCount" min="1" max="10" th:value="${medication.tabletsCount}" required>
+        </div>
+
+        <div class="form-group">
+            <label>🍽️ Приём относительно еды</label>
+            <select name="mealRelation" required>
+                <option th:each="mr : ${mealRelations}" th:value="${mr.name()}" th:text="${mr.label}" th:selected="${medication.mealRelation == mr}"></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>🕐 Время приёма</label>
+            <div class="checkbox-group">
+                <label th:each="tod : ${timesOfDay}" class="checkbox-label">
+                    <input type="checkbox" name="timesOfDay" th:value="${tod.name()}" th:checked="${medication.timesOfDaySet.contains(tod)}">
+                    <span th:text="${tod.label}">Утро</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+            <a href="/medications" class="btn btn-secondary">✖️ Отмена</a>
+        </div>
+        <div class="form-actions" style="margin-top: 8px">
+            <form th:action="@{/medications/{id}/delete(id=${medication.id})}" method="post"
+                  onsubmit="return confirm('Удалить препарат и все его курсы?')">
+                <button type="submit" class="btn btn-sm btn-danger">🗑️ Удалить препарат</button>
+            </form>
+        </div>
+    </form>
+</th:block>
+</html>

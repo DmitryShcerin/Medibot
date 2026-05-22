@@ -1,0 +1,37 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<th:block layout:fragment="content">
+    <div class="page-header">
+        <h1>⚙️ Настройки времени</h1>
+    </div>
+
+    <div class="section">
+        <h2>🕐 Время напоминаний</h2>
+
+        <form th:action="@{/settings}" method="post" class="settings-grid">
+            <div class="time-setting-row">
+                <span class="time-icon">🌅</span>
+                <label for="morningTime">Утро</label>
+                <input type="time" id="morningTime" name="morningTime" th:value="${settings.morningTime}" required>
+            </div>
+
+            <div class="time-setting-row">
+                <span class="time-icon">☀️</span>
+                <label for="afternoonTime">День</label>
+                <input type="time" id="afternoonTime" name="afternoonTime" th:value="${settings.afternoonTime}" required>
+            </div>
+
+            <div class="time-setting-row">
+                <span class="time-icon">🌙</span>
+                <label for="eveningTime">Вечер</label>
+                <input type="time" id="eveningTime" name="eveningTime" th:value="${settings.eveningTime}" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+            </div>
+        </form>
+    </div>
+</th:block>
+</html>

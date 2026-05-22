@@ -1,0 +1,53 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<th:block layout:fragment="content">
+    <div class="page-header">
+        <h1>🏠 Главная</h1>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">💊</div>
+            <div class="stat-number" th:text="${#lists.size(activeCourses)}">0</div>
+            <div class="stat-label">Активных курсов</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-number" th:text="${#lists.size(todayCourses)}">0</div>
+            <div class="stat-label">На сегодня</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-number" th:text="${completedCount}">0</div>
+            <div class="stat-label">Завершено</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-number" th:text="${plannedCount}">0</div>
+            <div class="stat-label">Запланировано</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📅 Приём на сегодня</h2>
+        <ul th:if="${!#lists.isEmpty(todayCourses)}" class="course-list">
+            <li th:each="course : ${todayCourses}" class="course-item">
+                <div class="course-info">
+                    <strong th:text="${course.medication.name}">Название</strong>
+                    <div class="course-meta">
+                        <span>💊 <span th:text="${course.medication.tabletsCount} + ' таб.'"></span></span>
+                        <span>🍽️ <span th:text="${course.medication.mealRelation.label}"></span></span>
+                    </div>
+                    <span class="course-dates" th:text="${#temporals.format(course.dateStart, 'dd.MM')} + ' — ' + ${#temporals.format(course.dateEnd, 'dd.MM')}">
+                    </span>
+                </div>
+            </li>
+        </ul>
+        <div th:if="${#lists.isEmpty(todayCourses)}" class="empty-state">
+            <span class="empty-icon">✅</span>
+            На сегодня приёмов нет
+        </div>
+    </div>
+</th:block>
+</html>
